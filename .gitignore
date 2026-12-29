@@ -1,0 +1,8 @@
+# Built app and personal files on this PC
+*.exe
+source/dist/
+/settings.txt
+/settings.txt.bak
+/activity.log
+/test-results.txt
+/Help.html

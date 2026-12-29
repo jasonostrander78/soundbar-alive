@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Soundbar Alive! Help</title>
+<style>
+:root{--ink:#1f2933;--soft:#5b6773;--line:#d9dfe4;--tint:#eef6f1;--green:#18804e;--page:#fff}
+@media(prefers-color-scheme:dark){:root{--ink:#e6ebef;--soft:#a3afb9;--line:#36424c;--tint:#1d2d26;--green:#5cc794;--page:#151b20}}
+body{font:17px/1.6 "Segoe UI",sans-serif;color:var(--ink);background:var(--page);max-width:760px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:32px;margin:0 0 4px}h2{font-size:22px;margin:40px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+p,li{max-width:68ch}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:600}.box{background:var(--tint);padding:14px 18px;border-radius:6px;margin:16px 0}.box p{margin:0}a{color:var(--green)}.soft{color:var(--soft)}.wide{overflow-x:auto}
+</style></head><body>
+<h1>Soundbar Alive!</h1>
+<p class="soft">Plays a sound too deep or too quiet to hear, so your soundbar doesn't think the PC has gone silent and switch itself off.</p>
+<p><a href="#start">Quick start</a> · <a href="#find">Find your best setting</a> · <a href="#freq">Frequency</a> · <a href="#strength">Strength</a> · <a href="#sound">Sound</a> · <a href="#when">When</a> · <a href="#where">Keep awake</a> · <a href="#options">Options</a> · <a href="#alarms">Cori's alarms</a> · <a href="#trouble">Troubleshooting</a></p>
+
+<h2 id="start">Quick start</h2>
+<ol><li>Under <b>Keep awake</b>, choose your soundbar.</li>
+<li>Leave everything else as it is: a 20 Hz tone at -26 dB, all the time.</li>
+<li>Tick <b>Start with Windows</b>.</li>
+<li>Close or minimize the window. There is nothing to save: each change works right away and is remembered. The app keeps working from its icon near the clock. To stop it completely, right-click that icon and choose <b>Quit</b>.</li></ol>
+
+<h2 id="find">Find your best setting</h2>
+<p>You want the gentlest sound that your soundbar notices and you don't.</p>
+<ol><li>Open the <b>Test sounds</b> page. Choose 440 Hz and press <b>Play</b>. You should hear it. This shows that sound is getting through.</li>
+<li>Now choose 20 Hz and play it. Answer <b>Did you hear it?</b> and <b>Did the bar react?</b></li>
+<li>If you heard it, lower the frequency or strength. If the bar didn't react, raise them a little.</li>
+<li>Select a good result in the list (green means the bar noticed and you didn't) and press <b>Use the selected sound</b>.</li>
+<li>Do the real check: leave the PC silent for 15 minutes, with the screens on, and see whether the soundbar is still awake.</li>
+<li>If it fell asleep, press <b>It fell asleep: try the next setting</b> on the first page and wait again. The activity log remembers what you tried.</li></ol>
+<div class="box"><p><b>Good to know:</b> a soundbar that is already awake may show no reaction to a test sound. The 15-minute wait is the only sure answer, because the PC can't see whether the soundbar is asleep.</p></div>
+
+<h2 id="freq">Frequency (Hz): how deep or high the sound is</h2>
+<p>Frequency is how many times the sound vibrates each second. Low numbers are deep, high numbers are shrill.</p>
+<div class="wide"><table><tr><th>Setting</th><th>Can you hear it?</th><th>When to use it</th></tr>
+<tr><td>1 to 15 Hz</td><td>No</td><td>Some soundbars ignore sound this deep.</td></tr>
+<tr><td><b>20 Hz</b></td><td>No, at these strengths</td><td>The best place to start.</td></tr>
+<tr><td>30 to 40 Hz</td><td>Usually not. Maybe a faint hum at high strength</td><td>If 20 Hz isn't enough.</td></tr>
+<tr><td>50 to 100 Hz</td><td>Possibly, as a low hum</td><td>If deeper tones don't work. Lower the strength to hide it.</td></tr>
+<tr><td>440 Hz</td><td>Yes, clearly</td><td>Testing only.</td></tr>
+<tr><td>15,000 Hz and up</td><td>Most adults can't. Children, dogs and cats can</td><td>Best avoided. Many soundbars filter it out.</td></tr></table></div>
+
+<h2 id="strength">Strength (dB): how loud the sound is</h2>
+<p>This is the amplitude. 0 dB would be as loud as the PC can go, and every setting here is below that, so the numbers are negative. <b>Closer to zero is stronger:</b> -20 dB is stronger than -40 dB. Each 6 dB doubles or halves the amplitude.</p>
+<div class="wide"><table><tr><th>Strength</th><th>Amplitude</th><th>What to expect</th></tr>
+<tr><td>-80 dB</td><td>0.01%</td><td>Extremely faint. Often too weak.</td></tr>
+<tr><td>-60 dB</td><td>0.1%</td><td>Very faint. A sensible start for white noise.</td></tr>
+<tr><td>-40 dB</td><td>1%</td><td>Gentle. Enough for some soundbars.</td></tr>
+<tr><td><b>-26 dB</b></td><td>5%</td><td>The normal setting.</td></tr>
+<tr><td>-20 dB</td><td>10%</td><td>Strong.</td></tr>
+<tr><td>-16 dB</td><td>16%</td><td>The strongest available. Use only with very deep tones.</td></tr></table></div>
+<p>Tones above 100 Hz and white noise never go above -30 dB, to protect your ears. If you turn Windows' volume down, the app makes up for part of that by itself.</p>
+
+<h2 id="sound">Sound: the kind of signal</h2>
+<div class="wide"><table><tr><th>Choice</th><th>What it is</th></tr>
+<tr><td><b>Steady tone (Sine)</b></td><td>One pure note. Uses both Frequency and Strength. Start with this.</td></tr>
+<tr><td>Tiny flicker (Fluctuate)</td><td>The smallest change the cable can carry. You can't hear it, but many soundbars may not notice it either. Frequency sets how fast it flickers; strength is fixed.</td></tr>
+<tr><td>White noise</td><td>A soft hiss containing every pitch, so it is hard for a soundbar to miss. It is also the easiest to hear. Uses Strength only.</td></tr>
+<tr><td>Silent stream (Zero)</td><td>Pure silence that only keeps the connection open. Often not enough.</td></tr></table></div>
+
+<h2 id="when">When: how often it plays</h2>
+<ul><li><b>All the time</b> is the most reliable. While the sound is playing, Windows 11 also won't put the PC to sleep by itself. Once the screens turn off and HDMI drops, the sound stops and the PC may sleep as usual.</li>
+<li><b>A short signal now and then</b> plays for a few seconds every few minutes. Keep the gap well under your soundbar's sleep time: for 10 minutes, use 4 or less. Make each signal at least 4 seconds, because HDMI can swallow the first second or two.</li></ul>
+
+<h2 id="where">Keep awake: which output</h2>
+<ul><li><b>A named output</b>, such as your soundbar: stays with it even when you switch Windows to a headset. This is the best choice.</li>
+<li><b>Whatever Windows is using</b> follows the output Windows is set to.</li>
+<li><b>All digital outputs</b> covers HDMI and optical. <b>All other outputs</b> covers speakers, USB and Bluetooth. <b>Every output</b> covers them all, including headsets.</li></ul>
+
+<h2 id="options">Options</h2>
+<ul><li><b>Start with Windows</b> starts the app quietly when you sign in.</li>
+<li><b>Keep my screens on too</b> stops Windows from turning the screens off. See the first item under Troubleshooting. If you have an OLED screen, a picture that never changes can leave a mark.</li>
+<li><b>Rest while the PC is locked</b> and <b>Rest while the screens are off</b> stop the sound at those times, so the soundbar and PC can sleep. (Sound Keeper calls these SleepL and SleepD.)</li></ul>
+
+<h2 id="alarms">Alarms and messages from Cori</h2>
+<p>Cori speaks through the soundbar, so the bar has to be awake and connected when an alarm goes off. While your screens are on, Soundbar Alive! keeps it awake. While they are off, the HDMI connection is down, so Cori turns the screens on one minute before an alarm, timer or reminder. For an alarm overnight:</p>
+<ol><li>Leave the PC on and Cori open. Leave the soundbar on, and don't use the off button of the screen it is connected through.</li>
+<li>Leave both <b>Rest</b> options unticked, and the timing on <b>All the time</b>.</li>
+<li>Try it before you rely on it: set an alarm for 45 minutes ahead and leave the PC alone, with <b>Keep my screens on too</b> unticked. The screens go dark after about 30 minutes. If they come back but you hear nothing, your soundbar doesn't wake up with the screens: tick <b>Keep my screens on too</b> at night.</li>
+<li>For something you can't miss, set a second alarm on your phone.</li></ol>
+
+<h2 id="trouble">Troubleshooting</h2>
+<p><b>The soundbar slept while my screens were off.</b><br>Windows drops the HDMI connection to the soundbar when it turns the screens off, and no sound can get through until they come back. Either tick <b>Keep my screens on too</b>, or set a longer screen time in Windows Settings under System, Power.</p>
+<p><b>The window is orange.</b><br>It tells you why: the soundbar isn't connected, Windows is muted or turned down very low, or another program has taken over the output. The app keeps trying and recovers by itself.</p>
+<p><b>I hear a hum or hiss.</b><br>Move Strength to the left, or use a lower frequency.</p>
+<p><b>Nothing keeps it awake.</b><br>Look in the soundbar's own menu, remote or manual for "auto power off" or "auto standby". Turning that off is better than any app.</p>
+<p><b>I want to remove the app.</b><br>Untick <b>Start with Windows</b>, choose <b>Quit</b> from the tray icon, then delete the app's folder.</p>
+</body></html>
