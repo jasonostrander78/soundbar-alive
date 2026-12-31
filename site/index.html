@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Soundbar Alive!</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A small free Windows app that helps stop an HDMI soundbar from switching itself off when your PC goes quiet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2318804e'/%3E%3Cpath d='M10 34h44v14H10z' fill='%23fff'/%3E%3Cpath d='M22 28a11 11 0 0 1 20 0M15 22a20 20 0 0 1 34 0' fill='none' stroke='%23fff' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#14231b;font:17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,72px) max(5vw,20px)}
+.in{max-width:1120px;margin:0 auto}
+h1,h2{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;line-height:1.08;margin:0 0 16px;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,60px)}h2{font-size:clamp(27px,3.2vw,38px)}h3{margin:0 0 4px;font-size:19px}
+p{margin:0 0 16px;max-width:62ch}a{color:inherit}
+.hero{background:#0f3d28;color:#fff;padding-bottom:0}
+.hero p{font-size:20px;max-width:46ch;color:#d9ebe0}
+.get{display:inline-block;background:#ffd166;color:#14231b;font-weight:700;font-size:19px;text-decoration:none;padding:14px 26px;border-radius:8px}
+.get:hover{background:#ffdd8c}a:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+.hero .small{font-size:15px;margin-top:14px;color:#b9d6c6}
+.room{overflow:visible;display:block;width:100%;height:auto;margin-top:clamp(20px,3vw,40px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+img{max-width:100%;height:auto;display:block;border:1px solid #c9d6ce;border-radius:8px}
+ol{margin:0;padding-left:26px}li{margin-bottom:14px;padding-left:6px}
+.beta{background:#ffd166}.beta a{font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,72px)}.facts p{margin:0}
+footer{background:#0f3d28;color:#d9ebe0}footer p{margin:0}
+@media(max-width:760px){.two,.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+<h1>Is your soundbar falling asleep? Try this.</h1>
+<p>Soundbar Alive! is a small Windows app that plays a sound too deep or too quiet to hear, so your soundbar doesn't think the PC has gone silent and switch itself off.</p>
+<a class="get" href="https://github.com/jasonostrander78/soundbar-alive/releases/download/v1.0.0-beta.1/Soundbar-Alive.zip">Download the free beta</a>
+<p class="small">For Windows 10 and 11, tested on Windows 11. 40 KB zip, no installer.</p>
+<svg class="room" viewBox="0 0 1120 330" role="img" aria-label="A soundbar under a dark TV, with its light on and a slow, low wave coming out of it">
+<defs><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#12251c"/><stop offset="1" stop-color="#07120d"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3d4a43"/><stop offset="1" stop-color="#1b2520"/></linearGradient></defs>
+<rect x="300" y="0" width="520" height="196" rx="8" fill="#051009"/><rect x="308" y="0" width="504" height="186" fill="url(#t)"/><path d="M640 0h120L600 186H480z" fill="#fff" opacity=".04"/>
+<path d="M-2000 262h5120v68H-2000z" fill="#8a5a35"/><path d="M-2000 262h5120v10H-2000z" fill="#b57b4b"/>
+<path d="M276 262h590l24 10H290z" fill="#4e301a" opacity=".6"/>
+<rect x="280" y="214" width="560" height="48" rx="12" fill="url(#b)"/><path d="M292 215h536" stroke="#7d8d84" stroke-width="2"/>
+<g fill="#0c1410" id="g"></g>
+<circle cx="560" cy="238" r="6" fill="#ffd166"/><circle cx="560" cy="238" r="15" fill="#ffd166" opacity=".25"/>
+<g transform="translate(0 -36)" fill="none" stroke="#5fd39a" stroke-width="5" stroke-linecap="round"><path d="M262 238c-34-44-68-44-102 0s-68 44-102 0-34-30-58-36"/><path d="M858 238c34-44 68-44 102 0s68 44 102 0 34-30 58-36"/></g>
+</svg></div></header>
+<main>
+<section class="band"><div class="in two">
+<div><h2>Set it up in three steps</h2>
+<ol>
+<li>Download the zip and unzip it into a folder you can keep, such as Documents.</li>
+<li>Open <b>Soundbar Alive</b>. Windows may warn about an unknown publisher, because the app isn't signed. If you're happy to go on, choose <b>More info</b>, then <b>Run anyway</b>.</li>
+<li>Choose your soundbar and tick <b>Start with Windows</b>. After that it runs from the icon near the clock.</li>
+</ol></div>
+<img src="app.png" width="684" height="620" alt="The Soundbar Alive! window, with a choice of soundbar, sound, frequency, strength and timing">
+</div></section>
+<section class="band beta"><div class="in">
+<h2>This is a beta. Did it work for you?</h2>
+<p>It has been tried on one PC with one soundbar so far, and soundbars differ. To check yours, leave the PC silent for 15 minutes with the screens on. If the soundbar slept, press <b>It fell asleep</b> in the app to try the next setting.</p>
+<p>Either way, please <a href="https://github.com/jasonostrander78/soundbar-alive/issues">tell us on GitHub</a>, with your soundbar's make and model.</p>
+</div></section>
+<section class="band"><div class="in">
+<h2>Good to know</h2>
+<div class="facts">
+<div><h3>When the screens turn off</h3><p>Windows can drop the HDMI connection, and then no sound reaches the soundbar. The app can keep your screens on if you ask it to.</p></div>
+<div><h3>Try the soundbar's own menu first</h3><p>If it has an “auto power off” setting, turning that off is better than any app.</p></div>
+<div><h3>Your privacy</h3><p>The app has no code that goes online. Its settings and log stay on your PC.</p></div>
+<div><h3>Removing it</h3><p>Untick <b>Start with Windows</b>, choose <b>Quit</b> from the icon near the clock, then delete the folder.</p></div>
+</div></div></section>
+</main>
+<footer class="band"><div class="in"><p>Free and open under the MIT license. <a href="https://github.com/jasonostrander78/soundbar-alive">See the code on GitHub</a>.</p></div></footer>
+<script>{let s='';for(let x=300;x<824;x+=12)if(Math.abs(x-560)>24)for(let y=226;y<256;y+=10)s+=`<circle cx="${x}" cy="${y}" r="2.4"/>`;document.getElementById('g').innerHTML=s}</script>
+</body>
+</html>

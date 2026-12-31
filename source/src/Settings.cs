@@ -83,6 +83,20 @@ namespace SoundbarAlive
             return Math.Max(min, Math.Min(max, v));
         }
 
+        /// <summary>
+        /// Settings live next to the program. If Windows doesn't allow that there (Program Files, for example),
+        /// they go to the fallback folder, so choices are never lost.
+        /// </summary>
+        public static string DataFolder(string programFolder, string fallback)
+        {
+            string probe = Path.Combine(programFolder, "write-test-" + Guid.NewGuid().ToString("N") + ".tmp");
+            try { using (new FileStream(probe, FileMode.CreateNew, FileAccess.Write, FileShare.None, 16, FileOptions.DeleteOnClose)) { } return programFolder; }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+            Directory.CreateDirectory(fallback);
+            return fallback;
+        }
+
         public static Settings Load(string path)
         {
             string text = ReadPatiently(path);

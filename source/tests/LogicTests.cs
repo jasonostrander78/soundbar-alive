@@ -54,6 +54,12 @@ namespace SoundbarAlive
             two.Save(file); var hold = new System.IO.FileStream(file, System.IO.FileMode.Open, System.IO.FileAccess.Read, System.IO.FileShare.None);
             new System.Threading.Thread(delegate() { System.Threading.Thread.Sleep(700); hold.Dispose(); }).Start(); Ok(Settings.Load(file).Frequency == 44, "waits for a file that is in use");
             System.IO.File.Delete(file); System.IO.File.Delete(file + ".bak");
+            string home = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "sa-home-" + Guid.NewGuid().ToString("N")), spare = home + "-spare"; System.IO.Directory.CreateDirectory(home);
+            Ok(Settings.DataFolder(home, spare) == home && !System.IO.Directory.Exists(spare) && System.IO.Directory.GetFiles(home).Length == 0, "settings stay next to the program");
+            var me = new System.Security.AccessControl.FileSystemAccessRule(System.Security.Principal.WindowsIdentity.GetCurrent().User, System.Security.AccessControl.FileSystemRights.CreateFiles, System.Security.AccessControl.AccessControlType.Deny);
+            var acl = System.IO.Directory.GetAccessControl(home); acl.AddAccessRule(me); System.IO.Directory.SetAccessControl(home, acl);
+            Ok(Settings.DataFolder(home, spare) == spare && System.IO.Directory.Exists(spare), "a protected folder uses the spare one");
+            acl.RemoveAccessRule(me); System.IO.Directory.SetAccessControl(home, acl); System.IO.Directory.Delete(home); System.IO.Directory.Delete(spare);
             Settings odd = Settings.FromText("Frequency=NaN\nLevelDb=999\nEveryMinutes=-5\nKind=77\nTarget=junk\nForSeconds=abc\nSteady=maybe");
             Ok(odd.Frequency == 20 && odd.LevelDb == -16 && odd.EveryMinutes == 1 && odd.Kind == SignalKind.Sine && odd.Target == TargetMode.Chosen && odd.ForSeconds == 6 && odd.Steady, "damaged file is safe");
 

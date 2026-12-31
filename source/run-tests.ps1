@@ -1,5 +1,6 @@
 # Builds and runs all checks at the same time. No audible sound is played.
-param([string]$Output = 'RSR SBR', [string]$SecondOutput = 'Realtek Digital Output')
+# Give the names of two different sound outputs, for example: run-tests.ps1 'My soundbar' 'Speakers'
+param([Parameter(Mandatory=$true)][string]$Output, [Parameter(Mandatory=$true)][string]$SecondOutput)
 $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 $t = Join-Path $env:TEMP 'soundbar-alive-tests'; New-Item -ItemType Directory -Force $t | Out-Null
 $core = 'Signal','Settings','Ladder','TestResult','CoreAudio','Engine' | ForEach-Object { "$PSScriptRoot\src\$_.cs" }

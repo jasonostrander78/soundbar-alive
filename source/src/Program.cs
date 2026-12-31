@@ -7,6 +7,7 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("Soundbar Alive!")]
 [assembly: AssemblyProduct("Soundbar Alive!")]
 [assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyInformationalVersion("1.0.0-beta.1")]
 
 namespace SoundbarAlive
 {
@@ -39,7 +40,8 @@ namespace SoundbarAlive
 
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
-                string folder = Path.GetDirectoryName(Application.ExecutablePath);
+                string folder = Settings.DataFolder(Path.GetDirectoryName(Application.ExecutablePath),
+                    Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Soundbar Alive"));
                 Log.FilePath = Path.Combine(folder, "activity.log");
                 Application.ThreadException += (o, e) => Log.Write("Window problem: " + e.Exception.Message);
                 Log.Write("Started");
